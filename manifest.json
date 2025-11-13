@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Steam Revenue QuickView",
+  "version": "1.2",
+  "description": "Shows Gross Revenue and Net Revenue next to reviews on Steam store pages",
+  "permissions": ["scripting","activeTab","storage","tabs"],
+  "host_permissions": [
+    "https://store.steampowered.com/*",
+    "https://steam-revenue-calculator.com/*",
+    "https://store.steampowered.com/appreviews/*",
+    "https://store.steampowered.com/api/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "48": "icon48.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://store.steampowered.com/app/*","https://store.steampowered.com/*app/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
